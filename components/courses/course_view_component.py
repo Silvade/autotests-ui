@@ -2,6 +2,8 @@ from playwright.sync_api import Page, expect
 
 from components.base_component import BaseComponent
 from components.courses.cource_view_menu_component import CourseViewMenuComponent
+from elements.image import Image
+from elements.text import Text
 
 
 class CourseViewComponent(BaseComponent):
@@ -10,16 +12,16 @@ class CourseViewComponent(BaseComponent):
 
         self.menu = CourseViewMenuComponent(page)
 
-        self.course_title = page.get_by_test_id("course-widget-title-text")
-        self.course_image = page.get_by_test_id("course-preview-image")
-        self.course_max_score_text = page.get_by_test_id(
-            "course-max-score-info-row-view-text"
+        self.title = Text(page, "course-widget-title-text", "Title")
+        self.image = Image(page, "course-preview-image", "Preview")
+        self.max_score_text = Text(
+            page, "course-max-score-info-row-view-text", "Max score"
         )
-        self.course_min_score_text = page.get_by_test_id(
-            "course-min-score-info-row-view-text"
+        self.min_score_text = Text(
+            page, "course-min-score-info-row-view-text", "Min score"
         )
-        self.course_estimated_time_text = page.get_by_test_id(
-            "course-estimated-time-info-row-view-text"
+        self.estimated_time_text = Text(
+            page, "course-estimated-time-info-row-view-text", "Estimated time"
         )
 
     def check_visible(
@@ -30,22 +32,18 @@ class CourseViewComponent(BaseComponent):
         min_score_text: str,
         estimated_time_text: str,
     ):
-        expect(self.course_image.nth(index)).to_be_visible()
+        self.image.check_visible(index)
 
-        expect(self.course_title.nth(index)).to_be_visible()
-        expect(self.course_title.nth(index)).to_have_text(title)
+        self.title.check_visible(index)
+        self.title.check_have_text(title)
 
-        expect(self.course_max_score_text.nth(index)).to_be_visible()
-        expect(self.course_max_score_text.nth(index)).to_have_text(
-            f"Max score: {max_score_text}"
-        )
+        self.max_score_text.check_visible(index)
+        self.max_score_text.check_have_text(f"Max score: {max_score_text}", index)
 
-        expect(self.course_min_score_text.nth(index)).to_be_visible()
-        expect(self.course_min_score_text.nth(index)).to_have_text(
-            f"Min score: {min_score_text}"
-        )
+        self.min_score_text.check_visible(index)
+        self.min_score_text.check_have_text(f"Min score: {min_score_text}", index)
 
-        expect(self.course_estimated_time_text.nth(index)).to_be_visible()
-        expect(self.course_estimated_time_text.nth(index)).to_have_text(
-            f"Estimated time: {estimated_time_text}"
+        self.estimated_time_text.check_visible(index)
+        self.estimated_time_text.check_have_text(
+            f"Estimated time: {estimated_time_text}", index
         )
