@@ -1,11 +1,53 @@
 import pytest
 
 from pages.authentication.login_page import LoginPage
+from pages.authentication.registration_page import RegistrationPage
+from pages.dashboard.dashboard_page import DashboardPage
 
 
 @pytest.mark.authorization
 @pytest.mark.regression
 class TestAuthorization:
+    def test_navigate_from_authorization_to_registration(
+        self,
+        login_page: LoginPage,
+        registration_page: RegistrationPage
+    ):
+        login_page.visit(
+            "https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/login"
+        )
+        login_page.login_view.click_registration_link()
+        registration_page.registration_view.check_visible(email="", username="", password="")
+
+    def test_successful_authorization(
+        self,
+        login_page: LoginPage,
+        registration_page: RegistrationPage,
+        dashboard_page: DashboardPage,
+    ):
+        registration_page.visit(
+            "https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/registration"
+        )
+        email = "user.name@gmail.com"
+        username = "username"
+        password = "password"
+        registration_page.registration_view.fill(
+            email=email, username=username, password=password
+        )
+        registration_page.registration_view.click_registration_button()
+
+        dashboard_page.toolbar.check_visible()
+        dashboard_page.navbar.check_visible(username)
+        dashboard_page.sidebar.check_visible()
+        dashboard_page.sidebar.click_logout()
+
+        login_page.login_view.fill(email, password)
+        login_page.login_view.click_login_button()
+
+        dashboard_page.toolbar.check_visible()
+        dashboard_page.navbar.check_visible(username)
+        dashboard_page.sidebar.check_visible()
+
     @pytest.mark.parametrize(
         "email, password",
         [

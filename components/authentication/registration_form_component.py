@@ -1,3 +1,5 @@
+import re
+
 from playwright.sync_api import Page, expect
 
 from components.base_component import BaseComponent
@@ -37,6 +39,7 @@ class RegistrationFormComponent(BaseComponent):
 
     def click_login_link(self):
         self.login_link.click()
+        self.check_current_url(re.compile(".*/#/auth/login"))
 
     def check_visible(self, email: str, username: str, password: str):
         self.email_input.check_have_value(email)
