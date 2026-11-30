@@ -21,7 +21,9 @@ def initialize_browser_state(playwright: Playwright) -> None:
     registration_page.visit(
         "https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/registration"
     )
-    registration_page.registration_view.fill("user.name@gmail.com", "username", "password")
+    registration_page.registration_view.fill(
+        "user.name@gmail.com", "username", "password"
+    )
     registration_button = page.get_by_test_id("registration-page-registration-button")
     registration_button.click()
     path = "browser-state.json"

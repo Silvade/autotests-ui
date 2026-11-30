@@ -6,15 +6,16 @@ from pages.dashboard.dashboard_page import DashboardPage
 
 @pytest.mark.regression
 @pytest.mark.registration
-def test_successful_registration(
-    dashboard_page: DashboardPage, registration_page: RegistrationPage
-):
-    registration_page.visit(
-        "https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/registration"
-    )
-    registration_page.registration_view.fill(
-        email="user.name@gmail.com", username="username", password="password"
-    )
-    registration_page.registration_view.click_registration_button()
+class TestRegistration:
+    def test_successful_registration(
+        self, dashboard_page: DashboardPage, registration_page: RegistrationPage
+    ):
+        registration_page.visit(
+            "https://nikita-filonov.github.io/qa-automation-engineer-ui-course/#/auth/registration"
+        )
+        registration_page.registration_view.fill(
+            email="user.name@gmail.com", username="username", password="password"
+        )
+        registration_page.registration_view.click_registration_button()
 
-    dashboard_page.toolbar.check_visible()
+        dashboard_page.toolbar.check_visible()
