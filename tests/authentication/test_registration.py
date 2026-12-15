@@ -1,12 +1,16 @@
+import allure
 import pytest
 
 from pages.authentication.registration_page import RegistrationPage
 from pages.dashboard.dashboard_page import DashboardPage
+from tools.allure.tags import AllureTag
 
 
 @pytest.mark.regression
 @pytest.mark.registration
+@allure.tag(AllureTag.REGRESSION, AllureTag.REGISTRATION)
 class TestRegistration:
+    @allure.title("Registration with correct email, username and password")
     def test_successful_registration(
         self, dashboard_page: DashboardPage, registration_page: RegistrationPage
     ):
